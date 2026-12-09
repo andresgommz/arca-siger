@@ -8,6 +8,20 @@ ARCA (SIGER-Emergencias) gestiona la ayuda humanitaria después de un terremoto.
 
 Equipo: Andrés Felipe Gómez Carrillo (Arquitecto de Base de Datos) y Rodolfo José Hernández Luna (Administrador de Proyectos).
 
+> **Estado (diciembre de 2026): proyecto archivado.** La exposición ya se hizo. La base de Oracle Cloud y el proyecto de Vercel se dieron de baja para no generar costos; el código, los scripts SQL y la marca siguen completos en este repositorio. Para volver a ponerlo en línea, siga [Cómo reactivar el proyecto](#cómo-reactivar-el-proyecto).
+
+## Cómo reactivar el proyecto
+
+Todo lo necesario está en este repositorio; nada depende de lo que quedó en la nube. Tiempo estimado: unos 30 minutos.
+
+1. **Instalar dependencias** (Node 20 o superior): `npm install`.
+2. **Crear la base** en Oracle Cloud, siguiendo la sección [Vercel con Oracle Cloud](#vercel-con-oracle-cloud-autonomous-database-sin-depender-del-portátil): una Autonomous Database **Always Free**, un workspace de APEX, `ORDS.ENABLE_SCHEMA` y los scripts `db/1` a `db/4` (en un esquema nuevo no hace falta el 0). Al final, crear el cliente OAuth con el último bloque de `4_ARCA_API_REST.sql` en SQL Commands y guardar `ORDS_CLIENT_ID` y `ORDS_CLIENT_SECRET`.
+3. **Configurar `.env.local`** a partir de `.env.example`, con la URL del módulo `arca` (RESTful Services › Modules › arca › Full URL), su `oauth/token`, las dos credenciales y una `DEMO_CLAVE`.
+4. **Probar en local**: `npm run smoke` (debe dar 27 de 27) y `npm run dev`.
+5. **Publicar** en Vercel: importar el repositorio en vercel.com, cargar las mismas variables con `CACHE_LOCAL=false` y desplegar. Comprobar con `npm run smoke -- --url https://<proyecto>.vercel.app`.
+
+Sin nube también funciona: con la base en apex.oracle.com (gratuito), `npm run dev` en el portátil o `npm run compartir` para un link temporal (sección [Link público desde el portátil](#link-público-desde-el-portátil-respaldo-con-apexoraclecom)).
+
 ## Arquitectura
 
 ```
